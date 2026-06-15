@@ -1,6 +1,10 @@
-from ddtrace import patch_all
+try:
+    from ddtrace import patch_all
+except ImportError:
+    patch_all = None
 
-patch_all()
+if patch_all:
+    patch_all()
 
 from flask import Flask, jsonify
 
