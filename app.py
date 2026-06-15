@@ -18,5 +18,11 @@ def healthz():
     return jsonify(status="ok")
 
 
+@app.get("/error")
+def error():
+    raise RuntimeError("intentional 500 for testing")
+
+
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5000)
+    sup dawg
